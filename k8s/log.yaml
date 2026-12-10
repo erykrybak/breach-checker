@@ -17,8 +17,20 @@ spec:
                 - name: log
                   image: breach-checker-log:lab10
                   imagePullPolicy: Never # obraz tylko z lokalnego Dockera - klaster nie szuka go w rejestrze
+                  securityContext:
+                      readOnlyRootFilesystem: true
+                      allowPrivilegeEscalation: false
+                      capabilities:
+                          drop: ["ALL"]
+                  volumeMounts:
+                      - name: tmp
+                        mountPath: /tmp
                   ports:
                       - containerPort: 5001
+            volumes:
+                - name: tmp
+                  emptyDir:
+                      medium: Memory
 ---
 apiVersion: v1
 kind: Service
